@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1F1A17" />
+  <title>Glam Studio by Mansi | Luxury Salon at Home — Haldwani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#FAF8F5; --surface:#FFFFFF; --sand:#F2ECE3; --sand-dark:#E6DDD0;
+      --gold:#B68F4C; --gold-soft:#F7EFE0; --ink:#1F1A17; --muted:#5F554D;
+      --border:#E8E0D5; --success:#1E6B47; --radius:16px;
+      --shadow:0 8px 28px rgba(31,26,23,0.06);
+    }
+    body.theme-diwali { --bg:#FCF8F0; --sand:#F7E9CE; --gold:#C27D1A; --ink:#2A160C; }
+    body.theme-karwa { --bg:#FDF7F6; --sand:#F7E5E2; --gold:#9F2B3B; --gold-soft:#FBECEF; --ink:#261215; }
+    body.theme-bridal { --bg:#FCF7F9; --sand:#F4E6EC; --gold:#A55B73; --gold-soft:#F9EDF2; --ink:#25151C; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; padding-bottom:84px; }
+    h1,h2,h3,.serif { font-family:'Cormorant Garamond',Georgia,serif; }
+    button,input,select,textarea { font-family:inherit; }
+
+    .top-ribbon { background:var(--ink); color:#F8F3EC; font-size:12px; text-align:center; padding:8px 14px; }
+    .top-ribbon strong { color:#E4C282; }
+    .header { position:sticky; top:0; z-index:40; background:rgba(250,248,245,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .header-inner { max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
+    .monogram { width:38px; height:38px; border-radius:12px; background:var(--ink); color:#E4C282; font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; display:grid; place-items:center; }
+    .brand-title { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:700; line-height:1.05; }
+    .brand-sub { font-size:11px; color:var(--muted); letter-spacing:0.4px; }
+    .pill-btn { border:1px solid var(--border); background:var(--surface); color:var(--ink); padding:7px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .pill-btn.primary { background:var(--ink); color:#FAF8F5; border-color:var(--ink); }
+    .cart-badge { background:var(--gold); color:#fff; font-size:11px; font-weight:700; padding:1px 6px; border-radius:999px; }
+
+    .container { max-width:1100px; margin:0 auto; padding:0 16px; }
+    .hero { margin-top:16px; border-radius:22px; overflow:hidden; background:linear-gradient(135deg,#1F1A17 0%,#33271F 60%,#4B3826 100%); color:#FAF8F5; display:grid; grid-template-columns:1.25fr 0.75fr; box-shadow:var(--shadow); }
+    .hero-content { padding:28px 24px; display:flex; flex-direction:column; gap:14px; justify-content:center; }
+    .hero-eyebrow { font-size:11.5px; font-weight:600; letter-spacing:0.7px; text-transform:uppercase; color:#E4C282; }
+    .hero h1 { font-size:clamp(28px,4vw,42px); line-height:1.08; font-weight:600; }
+    .hero p { font-size:14px; color:#DDD4CA; max-width:480px; }
+    .hero-badges { display:flex; flex-wrap:wrap; gap:8px; }
+    .hero-badge { background:rgba(255,255,255,0.09); border:1px solid rgba(228,194,130,0.3); padding:5px 10px; border-radius:999px; font-size:11.5px; }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+    .btn-gold { background:var(--gold); color:#fff; border:none; padding:11px 20px; border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .btn-outline { background:transparent; color:#FAF8F5; border:1px solid rgba(255,255,255,0.35); padding:11px 18px; border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer; }
+    .hero-card { padding:24px; display:flex; flex-direction:column; justify-content:space-between; background:radial-gradient(circle at top right,rgba(182,143,76,0.28),transparent 65%); border-left:1px solid rgba(228,194,130,0.2); }
+    .hero-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    .hero-stat { background:rgba(255,255,255,0.08); border:1px solid rgba(228,194,130,0.22); border-radius:12px; padding:10px; font-size:12px; }
+    .hero-stat strong { display:block; font-size:17px; color:#E4C282; }
+
+    .mode-bar { margin-top:18px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; box-shadow:var(--shadow); }
+    .mode-toggle { display:inline-flex; background:var(--sand); padding:4px; border-radius:999px; gap:4px; }
+    .mode-opt { border:none; background:transparent; color:var(--muted); padding:9px 14px; border-radius:999px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .mode-opt.active { background:var(--ink); color:#FAF8F5; }
+
+    .slab-strip { margin-top:14px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .slab-card { background:var(--sand); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12px; }
+    .slab-card strong { display:block; font-size:13px; }
+    .slab-card span { color:var(--muted); font-size:11.5px; }
+
+    .sec-head { margin:28px 0 14px; }
+    .sec-head h2 { font-size:28px; font-weight:600; line-height:1.1; }
+    .sec-head p { font-size:13px; color:var(--muted); }
+
+    .search-input { width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); font-size:13.5px; margin-bottom:14px; outline:none; }
+    .cat-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:18px; }
+    .cat-tile { background:var(--surface); border:1.5px solid var(--border); border-radius:14px; padding:10px 8px; text-align:center; cursor:pointer; }
+    .cat-tile.active { border-color:var(--gold); background:var(--gold-soft); }
+    .cat-icon { font-size:22px; margin-bottom:4px; }
+    .cat-name { font-size:12px; font-weight:600; }
+
+    .service-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:14px; }
+    .srv-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .srv-top { display:flex; justify-content:space-between; align-items:center; }
+    .srv-tag { font-size:10.5px; font-weight:700; text-transform:uppercase; color:var(--gold); background:var(--gold-soft); padding:3px 8px; border-radius:999px; }
+    .srv-dur { font-size:11.5px; color:var(--muted); }
+    .srv-title { font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:700; line-height:1.15; margin-top:6px; }
+    .srv-brand,.srv-desc { font-size:12.5px; color:var(--muted); margin-top:4px; }
+    .variant-select { width:100%; margin-top:8px; padding:7px 10px; border-radius:9px; border:1px solid var(--border); background:var(--bg); font-size:12px; }
+    .srv-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px dashed var(--border); }
+    .price-now { font-size:18px; font-weight:700; }
+    .price-mrp { font-size:12px; color:var(--muted); text-decoration:line-through; margin-left:5px; }
+    .price-save { display:block; font-size:11px; color:var(--success); font-weight:600; }
+    .btn-add { background:var(--ink); color:#fff; border:none; padding:8px 16px; border-radius:10px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .stepper { display:inline-flex; align-items:center; background:var(--ink); color:#fff; border-radius:10px; overflow:hidden; }
+    .stepper button { background:transparent; color:#fff; border:none; width:30px; height:32px; font-size:16px; cursor:pointer; }
+    .stepper span { min-width:22px; text-align:center; font-size:13px; font-weight:600; }
+    .link-details { background:none; border:none; color:var(--gold); font-size:12px; font-weight:600; cursor:pointer; margin-top:4px; text-decoration:underline; }
+
+    .builder-box { background:var(--surface); border:1.5px solid var(--gold); border-radius:20px; padding:18px; box-shadow:var(--shadow); }
+    .brand-chips { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px; }
+    .brand-chip { border:1px solid var(--border); background:var(--bg); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; }
+    .brand-chip.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .builder-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:10px; }
+    .builder-item { border:1px solid var(--border); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13px; background:var(--bg); }
+    .builder-item.checked { border-color:var(--gold); background:var(--gold-soft); }
+    .builder-bar { margin-top:14px; background:var(--ink); color:#FAF8F5; border-radius:14px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+    .trust-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .trust-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; }
+    .trust-card h3 { font-size:22px; margin-bottom:6px; }
+    .trust-list { list-style:none; display:grid; gap:6px; font-size:13px; color:var(--muted); margin-top:8px; }
+
+    .faq-list { display:grid; gap:10px; }
+    .faq-item { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:13px 16px; }
+    .faq-item summary { font-weight:600; font-size:13.5px; cursor:pointer; }
+    .faq-item p { font-size:13px; color:var(--muted); margin-top:8px; }
+
+    .overlay { position:fixed; inset:0; background:rgba(20,16,13,0.58); z-index:60; display:none; align-items:flex-end; justify-content:center; }
+    .overlay.open { display:flex; }
+    .sheet { background:var(--bg); width:100%; max-width:560px; max-height:92vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:20px 18px 28px; }
+    .sheet-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+    .sheet-head h3 { font-size:24px; }
+    .close-btn { width:32px; height:32px; border-radius:999px; border:1px solid var(--border); background:var(--surface); font-size:18px; cursor:pointer; }
+
+    .progress-wrap { background:var(--sand); border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; }
+    .progress-track { height:7px; background:var(--sand-dark); border-radius:999px; overflow:hidden; margin-top:6px; }
+    .progress-fill { height:100%; background:var(--gold); }
+    .date-strip { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; }
+    .date-pill { min-width:72px; border:1px solid var(--border); background:var(--surface); border-radius:12px; padding:8px 6px; text-align:center; cursor:pointer; font-size:11.5px; flex-shrink:0; }
+    .date-pill strong { display:block; font-size:15px; }
+    .date-pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .slot-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .slot-btn { border:1px solid var(--border); background:var(--surface); border-radius:10px; padding:8px 6px; font-size:12px; font-weight:600; cursor:pointer; }
+    .slot-btn small { display:block; font-size:10px; color:var(--success); }
+    .slot-btn.active { background:var(--gold); color:#fff; border-color:var(--gold); }
+    .slot-btn.active small { color:#FFF8E7; }
+
+    .field { margin-bottom:11px; }
+    .field label { display:block; font-size:12px; font-weight:600; margin-bottom:4px; }
+    .field input,.field select,.field textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface); font-size:13.5px; }
+    .safety-box { background:#FFF6E8; border:1px solid #E5C68E; border-radius:12px; padding:12px; margin:12px 0; font-size:12.5px; }
+    .check-row { display:flex; align-items:flex-start; gap:8px; margin-top:8px; font-size:12.5px; cursor:pointer; }
+    .check-row input { margin-top:3px; width:auto; }
+    .summary-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; margin:12px 0; font-size:13px; display:grid; gap:6px; }
+    .sum-row { display:flex; justify-content:space-between; }
+    .sum-row.total { font-weight:700; font-size:16px; border-top:1px solid var(--border); padding-top:8px; }
+    .btn-full { width:100%; background:var(--ink); color:#fff; border:none; padding:13px; border-radius:12px; font-size:14.5px; font-weight:700; cursor:pointer; }
+    .btn-full:disabled { opacity:0.45; cursor:not-allowed; }
+    .btn-wa { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#1B874B; color:#fff; text-decoration:none; padding:12px; border-radius:12px; font-weight:700; font-size:14px; margin-top:10px; }
+
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:45; background:rgba(255,255,255,0.96); backdrop-filter:blur(10px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(4,1fr); padding:6px 4px; }
+    .nav-tab { background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:600; color:var(--muted); cursor:pointer; padding:4px 0; }
+    .nav-tab.active { color:var(--ink); }
+    .nav-tab span.ico { font-size:18px; }
+
+    .chat-fab { position:fixed; right:16px; bottom:76px; z-index:50; background:var(--ink); color:#E4C282; border:1.5px solid var(--gold); border-radius:999px; padding:10px 15px; font-size:12.5px; font-weight:700; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,0.22); }
+    .chat-box { position:fixed; right:14px; bottom:126px; width:min(360px,calc(100vw - 28px)); height:430px; background:var(--surface); border:1px solid var(--border); border-radius:18px; z-index:55; display:none; flex-direction:column; overflow:hidden; box-shadow:0 14px 40px rgba(0,0,0,0.22); }
+    .chat-box.open { display:flex; }
+    .chat-head { background:var(--ink); color:#FAF8F5; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; }
+    .chat-langs { display:flex; gap:6px; padding:8px 12px; background:var(--sand); border-bottom:1px solid var(--border); }
+    .lang-pill { border:1px solid var(--border); background:var(--surface); padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:600; cursor:pointer; }
+    .lang-pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .chat-msgs { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; background:var(--bg); }
+    .msg { max-width:85%; padding:9px 12px; border-radius:13px; font-size:12.5px; line-height:1.45; white-space:pre-line; }
+    .msg.bot { background:var(--surface); border:1px solid var(--border); align-self:flex-start; }
+    .msg.user { background:var(--ink); color:#fff; align-self:flex-end; }
+    .chat-input-row { display:flex; gap:6px; padding:8px; border-top:1px solid var(--border); background:var(--surface); }
+    .chat-input-row input { flex:1; border:1px solid var(--border); border-radius:999px; padding:8px 12px; font-size:12.5px; outline:none; }
+    .chat-input-row button { background:var(--gold); color:#fff; border:none; border-radius:999px; padding:0 14px; font-weight:700; font-size:12.5px; cursor:pointer; }
+
+    footer { margin-top:34px; padding:22px 16px; background:var(--sand); border-top:1px solid var(--border); text-align:center; font-size:12.5px; color:var(--muted); }
+    .owner-link { background:none; border:none; color:var(--muted); text-decoration:underline; font-size:11.5px; cursor:pointer; margin-top:8px; }
+
+    @media (max-width:768px) {
+      .hero { grid-template-columns:1fr; }
+      .hero-card { border-left:none; border-top:1px solid rgba(228,194,130,0.2); }
+      .slab-strip { grid-template-columns:repeat(2,1fr); }
+      .cat-grid { grid-template-columns:repeat(3,1fr); }
+      .trust-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ribbon" id="topRibbon">
+    <span>✨ <strong>Haldwani Exclusive (Strictly Women Only):</strong> Zero Travel Fee • 100% Sealed Mono-Dose Kits • Use Code <strong>FIRST100</strong></span>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand" id="brandTap">
+        <div class="monogram">G</div>
+        <div>
+          <div class="brand-title">Glam Studio by Mansi</div>
+          <div class="brand-sub">HALDWANI • LUXURY SALON AT HOME</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill-btn" onclick="openBookingsModal()">My Bookings</button>
+        <button class="pill-btn primary" onclick="openCartModal()">Cart <span class="cart-badge" id="headerCartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="homeSection">
+      <div class="hero-content">
+        <div class="hero-eyebrow">✦ VLCC Certified • Ex-Yes Madam Artist • 5+ Yrs Exp</div>
+        <h1>Luxury Parlour Glow, Delivered Safely to Your Home</h1>
+        <p>Experience salon-grade facials, Rica waxing, hair spa &amp; bridal makeup at home in Haldwani — with 100% sealed 1-time use packs and zero hidden charges.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">👩 Strictly Female Clients</span>
+          <span class="hero-badge">🧴 Sealed Mono-Dose Kits</span>
+          <span class="hero-badge">🚫 ₹0 Travel Fee</span>
+          <span class="hero-badge">💳 Pay After Service</span>
+        </div>
+        <div class="hero-cta">
+          <button class="btn-gold" onclick="document.getElementById('servicesSection').scrollIntoView()">Explore Services</button>
+          <button class="btn-outline" onclick="document.getElementById('builderSection').scrollIntoView()">Make Your Own Package</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div>
+          <div class="hero-eyebrow">Your Certified Artist</div>
+          <h3 class="serif" style="font-size:26px;margin-top:4px;">Mansi — Cosmetologist</h3>
+          <p style="font-size:12.5px;color:#DDD4CA;margin-top:4px;">Serving Rampur Rd, Mukhani, Kusumkhera, Kathgodam &amp; all Haldwani • 9:30 AM – 7:00 PM</p>
+        </div>
+        <div class="hero-stat-grid">
+          <div class="hero-stat"><strong>4.9★</strong>Haldwani Clients</div>
+          <div class="hero-stat"><strong>100%</strong>Sealed Sachets</div>
+          <div class="hero-stat"><strong>₹499</strong>Min. Home Visit</div>
+          <div class="hero-stat"><strong>₹0</strong>Travel / Hygiene</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mode-bar">
+      <div>
+        <h3 class="serif" style="font-size:20px;">Choose How You Want Your Service</h3>
+        <p id="modeSubtext" style="font-size:12.5px;color:var(--muted);">We bring 100% sealed mono-dose branded sachets — leftover product stays with you.</p>
+      </div>
+      <div class="mode-toggle">
+        <button class="mode-opt active" id="modeKitBtn" onclick="setProductMode('sealed_kit')">With Sealed Kit</button>
+        <button class="mode-opt" id="modeOwnBtn" onclick="setProductMode('own_products')">Use Own Products (Service Only)</button>
+      </div>
+    </section>
+
+    <section class="slab-strip">
+      <div class="slab-card"><strong>₹999+ → Extra 5% OFF</strong><span>Auto-applied in cart</span></div>
+      <div class="slab-card"><strong>₹1,999+ → Extra 10% OFF</strong><span>Best for monthly pamper</span></div>
+      <div class="slab-card"><strong>₹2,999+ → Extra 15% OFF</strong><span>Pre-bridal &amp; party value</span></div>
+      <div class="slab-card"><strong>Afternoon Slot ₹50 OFF</strong><span>12:00 PM – 4:00 PM slots</span></div>
+    </section>
+
+    <section id="servicesSection">
+      <div class="sec-head">
+        <h2>Doorstep Services Menu</h2>
+        <p>Minimum doorstep booking ₹<span id="minOrderDisplay">499</span> • Zero travel charge in Haldwani</p>
+      </div>
+      <input class="search-input" id="searchInput" type="search" placeholder="Search facial, Rica wax, manicure, hair spa, makeup..." oninput="renderServices()" />
+      <div class="cat-grid" id="catGrid"></div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section id="builderSection">
+      <div class="sec-head">
+        <h2>Make Your Own Package</h2>
+        <p>Pick any 4+ services &amp; unlock an instant 15% custom bundle discount</p>
+      </div>
+      <div class="builder-box">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <strong>Preferred Brand Line:</strong>
+          <span style="font-size:12px;color:var(--muted);">Selected: <strong id="builderCount">0</strong> services</span>
+        </div>
+        <div class="brand-chips" id="brandChips"></div>
+        <div class="builder-grid" id="builderGrid"></div>
+        <div class="builder-bar">
+          <div>
+            <div style="font-size:12px;color:#DDD4CA;" id="builderHint">Select 4+ items for extra 15% bundle savings</div>
+            <div style="font-size:18px;font-weight:700;" id="builderTotal">Total: ₹0</div>
+          </div>
+          <button class="btn-gold" onclick="addBuilderToCart()">Add Custom Package to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Why Haldwani Women Trust Mansi</h2>
+        <p>Safety, sealed hygiene &amp; certified parlour expertise at your doorstep</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <h3>🧴 100% Sealed Hygiene Promise</h3>
+          <p style="font-size:13px;color:var(--muted);">Every facial, wax cartridge &amp; pedicure kit is unsealed right in front of you. Unused mono-dose product is handed over to you.</p>
+          <ul class="trust-list">
+            <li>✓ Authentic O3+, Rica, Lotus Professional, Sara &amp; L'Oréal</li>
+            <li>✓ Disposable sheets, sterilized tools &amp; clean setup</li>
+            <li>✓ Care &amp; Precaution: Patch test for sensitive skin</li>
+          </ul>
+        </div>
+        <div class="trust-card">
+          <h3>🛡️ Strictly Female-Only Safety</h3>
+          <p style="font-size:13px;color:var(--muted);">VLCC Certified Cosmetologist with 5+ years experience (ex-Yes Madam &amp; Makeover The Beauty Lounge).</p>
+          <ul class="trust-list">
+            <li>✓ Strictly Female Clients &amp; Family Homes Only</li>
+            <li>✓ Quick 10-sec WhatsApp Voice/Video Verification</li>
+            <li>✓ Pay After Service or optional ₹100 UPI Token</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Common Questions (FAQs)</h2></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>How does "Use Own Products (Service Charge Only)" work?</summary><p>If you already have your own facial kit, wax, or hair spa cream at home, toggle "Use Own Products" at the top — you pay only Mansi's professional service charge!</p></details>
+        <details class="faq-item"><summary>Why is a 10-second WhatsApp voice note or video verification required?</summary><p>Glam Studio by Mansi serves strictly female clients at home. A quick 10-second verification ensures 100% safety and prevents fake bookings.</p></details>
+        <details class="faq-item"><summary>Is there any travel fee or advance payment required?</summary><p>Zero travel or hygiene fee across Haldwani on orders ₹499+. You can choose Pay After Service (Cash/UPI) or lock priority slots with an optional ₹100 UPI token.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Glam Studio by Mansi</strong> • Haldwani, Uttarakhand (263139)<br />
+    Strictly Female Clients • 9:30 AM – 7:00 PM • WhatsApp: +91 7830666281<br />
+    <button class="owner-link" onclick="openOwnerModal()">Owner Mode (Theme, Price &amp; CSV Controls)</button>
+  </footer>
+
+  <nav class="bottom-nav">
+    <button class="nav-tab active" onclick="scrollToSec('homeSection',this)"><span class="ico">🏠</span>Home</button>
+    <button class="nav-tab" onclick="scrollToSec('builderSection',this)"><span class="ico">✨</span>Packages</button>
+    <button class="nav-tab" onclick="openCartModal()"><span class="ico">🛍️</span>Cart (<span id="navCartCount">0</span>)</button>
+    <button class="nav-tab" onclick="openBookingsModal()"><span class="ico">📅</span>Bookings</button>
+  </nav>
+
+  <button class="chat-fab" onclick="toggleChat()">💬 Ask Mansi AI</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <div><strong style="font-size:13.5px;">Glam Studio AI Receptionist</strong><div style="font-size:11px;color:#E4C282;">Hindi • Hinglish • English</div></div>
+      <button class="close-btn" style="width:26px;height:26px;font-size:14px;" onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-langs">
+      <button class="lang-pill active" onclick="setChatLang('Hinglish',this)">Hinglish</button>
+      <button class="lang-pill" onclick="setChatLang('Hindi',this)">हिन्दी</button>
+      <button class="lang-pill" onclick="setChatLang('English',this)">English</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" type="text" placeholder="Hindi, Hinglish ya English me likhein..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button onclick="sendChat()">Send</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeModal('cartOverlay')"><div class="sheet"><div class="sheet-head"><h3 class="serif">Your Salon Cart &amp; Booking</h3><button class="close-btn" onclick="closeModal('cartOverlay')">×</button></div><div id="cartBody"></div></div></div>
+  <div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeModal('detailOverlay')"><div class="sheet"><div class="sheet-head"><h3 class="serif" id="detailTitle">Service Details</h3><button class="close-btn" onclick="closeModal('detailOverlay')">×</button></div><div id="detailBody"></div></div></div>
+  <div class="overlay" id="bookingsOverlay" onclick="if(event.target===this)closeModal('bookingsOverlay')"><div class="sheet"><div class="sheet-head"><h3 class="serif">My Bookings</h3><button class="close-btn" onclick="closeModal('bookingsOverlay')">×</button></div><div id="bookingsBody"></div></div></div>
+  <div class="overlay" id="ownerOverlay" onclick="if(event.target===this)closeModal('ownerOverlay')"><div class="sheet"><div class="sheet-head"><h3 class="serif">Owner Mode</h3><button class="close-btn" onclick="closeModal('ownerOverlay')">×</button></div><div id="ownerBody"></div></div></div>
+
+  <script>
+    /* CONFIG — Baad me n8n Webhook URL aur UPI ID yahin 1 line me paste karni hai */
+    const CONFIG = {
+      N8N_BOOKING_WEBHOOK_URL: "",
+      N8N_CHAT_WEBHOOK_URL: "",
+      WHATSAPP_NUMBER: "917830666281",
+      UPI_ID: "",
+      MIN_ORDER: 499,
+      AFTERNOON_DISCOUNT: 50,
+      OWNER_PIN: "2026"
+    };
+
+    const COUPONS = {
+      FIRST100: { type: "flat", value: 100, min: 799 },
+      FESTIVAL15: { type: "percent", value: 15, max: 350, min: 999 }
+    };
+    const LOCALITIES = ["Rampur Road","Mukhani","Kusumkhera","Kathgodam","Nainital Road","Bhotia Parao","Halduchaur","Transport Nagar","Heera Nagar","Other Haldwani Area"];
+    const TIME_SLOTS = [
+      { time:"9:30 AM", afternoon:false }, { time:"11:00 AM", afternoon:false },
+      { time:"12:30 PM", afternoon:true }, { time:"2:00 PM", afternoon:true },
+      { time:"3:30 PM", afternoon:true }, { time:"5:00 PM", afternoon:false }, { time:"6:00 PM", afternoon:false }
+    ];
+    const CATEGORIES = [
+      { id:"all", name:"All Services", icon:"✨" }, { id:"combos", name:"Combos", icon:"🎁" },
+      { id:"facial", name:"Facials", icon:"💆‍♀️" }, { id:"waxing", name:"Waxing", icon:"🌿" },
+      { id:"manipedi", name:"Mani-Pedi", icon:"💅" }, { id:"hair", name:"Hair & Bridal", icon:"👰‍♀️" }
+    ];
+    const DEFAULT_SERVICES = [
+      { id:"c1", cat:"combos", name:"Monthly Essential Glow Pack", brand:"Lotus + Rica", duration:"95 min", kitPrice:799, ownPrice:499, parlourPrice:1500, variants:["Normal Skin","Dry Skin","Oily / Acne-Prone"], desc:"Fruit Cleanup + Full Arms & Legs Honey/Rica Wax + Eyebrows + Upper Lip.", highlights:["100% sealed mono-dose kit","60-min buffer maintained","Zero hidden fees"] },
+      { id:"c2", cat:"combos", name:"Complete Pamper Salon Pack", brand:"O3+ + Rica + Sara", duration:"135 min", kitPrice:1199, ownPrice:699, parlourPrice:2200, variants:["Normal Skin","Sensitive Skin","Tan Removal"], desc:"Glow Facial + Rica Full Arms & Legs + Underarms + Classic Pedicure + Threading.", highlights:["Best-selling Haldwani combo","Leftover sachets handed over"] },
+      { id:"c3", cat:"combos", name:"Festive Gold Glow Pack", brand:"Lotus Gold + Rica", duration:"150 min", kitPrice:1499, ownPrice:849, parlourPrice:2800, variants:["Radiant Gold","Diamond Brightening"], desc:"Lotus Gold Facial + De-Tan + Full Arms/Legs Rica Wax + Rose Spa Pedicure.", highlights:["Instant festive radiance","Includes neck & back de-tan"] },
+      { id:"f1", cat:"facial", name:"O3+ Bridal Glow Mono-Dose Facial", brand:"O3+ Professional", duration:"60 min", kitPrice:1199, ownPrice:549, parlourPrice:2800, variants:["Normal / Glow","Dry / Hydrating","Oily / Pore Care"], desc:"Original O3+ single-use bridal kit for glass-skin brightness and deep hydration.", highlights:["Sealed O3+ mono kit opened live","Includes peel-off mask"] },
+      { id:"f2", cat:"facial", name:"Lotus Professional Gold Facial", brand:"Lotus Professional", duration:"55 min", kitPrice:849, ownPrice:449, parlourPrice:1600, variants:["Normal Skin","Dry Skin","Combination Skin"], desc:"24K gold-infused massage cream & pack for soft, luminous festive glow.", highlights:["Gentle botanical formula","Zero redness"] },
+      { id:"f3", cat:"facial", name:"Sara Fruit Cleanup & De-Tan", brand:"Sara Professional", duration:"40 min", kitPrice:499, ownPrice:299, parlourPrice:900, variants:["All Skin Types","Sensitive Skin"], desc:"Deep pore cleansing, blackhead removal & sun-tan brightening pack.", highlights:["Perfect quick refresh","Mild & safe"] },
+      { id:"w1", cat:"waxing", name:"Rica Full Arms + Legs + Underarms", brand:"Rica Liposoluble", duration:"50 min", kitPrice:699, ownPrice:349, parlourPrice:1300, variants:["White Chocolate","Aloe Vera (Sensitive)","Brazil / Milk"], desc:"Pain-reduced Italian Rica wax that removes tan & leaves skin silky smooth.", highlights:["No re-dipping","After-wax soothing oil included"] },
+      { id:"w2", cat:"waxing", name:"Honey Aloe Full Arms + Legs + UA", brand:"Vedic Line", duration:"45 min", kitPrice:449, ownPrice:279, parlourPrice:800, variants:["Honey Classic","Aloe Vera Mild"], desc:"Gentle warm honey wax with disposable strips for clean finish.", highlights:["Disposable wooden spatulas","Clean sheet setup"] },
+      { id:"w3", cat:"waxing", name:"Roll-On Cartridge Full Body Wax", brand:"Rica Roll-On", duration:"75 min", kitPrice:1199, ownPrice:599, parlourPrice:2200, variants:["Sensitive Skin","Normal Skin"], desc:"100% hygienic sealed roll-on cartridge for fast, ultra-smooth full body waxing.", highlights:["Fresh cartridge per client","Zero mess"] },
+      { id:"m1", cat:"manipedi", name:"Sara Rose Spa Pedicure + Manicure", brand:"Sara Mono-Kit", duration:"70 min", kitPrice:699, ownPrice:399, parlourPrice:1300, variants:["Rose Spa","Crystal Mint"], desc:"Relaxing soak, cuticle care, scrub, massage & glossy polish.", highlights:["Sanitized tools","Sealed mono-dose pack"] },
+      { id:"m2", cat:"manipedi", name:"Cracked Heel Therapy Pedicure", brand:"Vedic Line", duration:"45 min", kitPrice:399, ownPrice:249, parlourPrice:750, variants:["Deep Repair"], desc:"Foot exfoliation, heel softening mask & relaxing foot massage.", highlights:["Visible softness in 1 session"] },
+      { id:"h1", cat:"hair", name:"L'Oréal Deep Nourishing Hair Spa", brand:"L'Oréal Professionnel", duration:"55 min", kitPrice:649, ownPrice:349, parlourPrice:1200, variants:["Short Hair","Medium Hair (+₹100)","Long Hair (+₹200)"], desc:"Cream bath, relaxing head massage & steam towel therapy for frizz-free shine.", highlights:["Authentic L'Oréal cream","Reduces dryness"] },
+      { id:"h2", cat:"hair", name:"HD Party Makeup + Hair + Draping", brand:"MAC / Forever52 / Kryolan", duration:"90 min", kitPrice:1799, ownPrice:999, parlourPrice:3200, variants:["Soft Glam","Dewy Party HD","Traditional Festive"], desc:"Long-stay HD makeup, customized hairstyle & saree/dupatta draping at home.", highlights:["Waterproof & sweat-resistant","Lashes included"] },
+      { id:"h3", cat:"hair", name:"5-Day Pre-Bridal Luxury Package", brand:"O3+ + Rica + L'Oréal", duration:"2 Sessions", kitPrice:4499, ownPrice:2499, parlourPrice:9500, variants:["Complete Bridal Glow"], desc:"O3+ Bridal Facial, Full Body Rica Wax, Body Polishing, Hair Spa & Rose Mani-Pedi.", highlights:["Complete bride readiness","Flexible home schedule"] }
+    ];
+    const BUILDER_ITEMS = [
+      { id:"b1", name:"Eyebrows & Upper Lip", price:99 }, { id:"b2", name:"Face & Neck De-Tan", price:249 },
+      { id:"b3", name:"Full Arms Wax", price:249 }, { id:"b4", name:"Full Legs Wax", price:349 },
+      { id:"b5", name:"Underarms Wax", price:99 }, { id:"b6", name:"Classic Cleanup", price:399 },
+      { id:"b7", name:"Express Manicure", price:299 }, { id:"b8", name:"Express Pedicure", price:349 },
+      { id:"b9", name:"Head Massage (20 min)", price:199 }
+    ];
+    const BUILDER_BRANDS = ["Lotus Professional","Rica","O3+ (+₹150)","VLCC"];
+
+    let services = JSON.parse(localStorage.getItem("gsm_services") || "null") || DEFAULT_SERVICES;
+    let cart = JSON.parse(localStorage.getItem("gsm_cart") || "[]");
+    let bookings = JSON.parse(localStorage.getItem("gsm_bookings") || "[]");
+    let productMode = localStorage.getItem("gsm_mode") || "sealed_kit";
+    let activeCat = "all", builderSelected = new Set(), builderBrand = BUILDER_BRANDS[0];
+    let selectedDate = "", selectedSlot = TIME_SLOTS[2].time, appliedCoupon = "", chatLang = "Hinglish", ownerUnlocked = false;
+    let chatSessionId = "sess_" + Math.random().toString(36).slice(2, 10);
+
+    function init() {
+      const savedTheme = localStorage.getItem("gsm_theme") || "";
+      if (savedTheme) document.body.className = savedTheme;
+      const savedBanner = localStorage.getItem("gsm_banner");
+      if (savedBanner) document.getElementById("topRibbon").innerHTML = `<span>${savedBanner}</span>`;
+      document.getElementById("minOrderDisplay").textContent = CONFIG.MIN_ORDER;
+      setProductMode(productMode, true);
+      renderCategories(); renderServices(); renderBuilder(); updateCartCounters(); initChatWelcome();
+      const d = new Date(); d.setDate(d.getDate() + 1); selectedDate = d.toISOString().split("T")[0];
+      let taps = 0, tapTimer;
+      document.getElementById("brandTap").addEventListener("click", () => {
+        taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 900);
+        if (taps === 3) { taps = 0; openOwnerModal(); }
+      });
+    }
+
+    function setProductMode(mode, silent) {
+      productMode = mode; localStorage.setItem("gsm_mode", mode);
+      document.getElementById("modeKitBtn").classList.toggle("active", mode === "sealed_kit");
+      document.getElementById("modeOwnBtn").classList.toggle("active", mode === "own_products");
+      document.getElementById("modeSubtext").textContent = mode === "sealed_kit"
+        ? "We bring 100% sealed mono-dose branded sachets — leftover product stays with you."
+        : "Using your own products at home — you pay ONLY Mansi's professional service charge!";
+      if (!silent) renderServices();
+    }
+
+    function getUnitPrice(srv, variantText) {
+      let base = productMode === "sealed_kit" ? srv.kitPrice : srv.ownPrice;
+      if (variantText && variantText.includes("+₹100")) base += 100;
+      if (variantText && variantText.includes("+₹200")) base += 200;
+      return base;
+    }
+
+    function renderCategories() {
+      document.getElementById("catGrid").innerHTML = CATEGORIES.map(c =>
+        `<div class="cat-tile ${activeCat===c.id?'active':''}" onclick="activeCat='${c.id}';renderCategories();renderServices();"><div class="cat-icon">${c.icon}</div><div class="cat-name">${c.name}</div></div>`
+      ).join("");
+    }
+
+    function renderServices() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const list = services.filter(s => (activeCat === "all" || s.cat === activeCat) && (!q || s.name.toLowerCase().includes(q) || s.brand.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)));
+      document.getElementById("serviceGrid").innerHTML = list.length ? list.map(s => {
+        const price = getUnitPrice(s, s.variants[0]);
+        const save = Math.max(0, s.parlourPrice - price);
+        const inCart = cart.find(i => i.id === s.id);
+        return `<article class="srv-card"><div>
+          <div class="srv-top"><span class="srv-tag">${productMode==='sealed_kit'?'Sealed Kit':'Service Only'}</span><span class="srv-dur">⏱ ${s.duration}</span></div>
+          <h3 class="srv-title">${s.name}</h3>
+          <div class="srv-brand">Brand: ${s.brand}</div>
+          <p class="srv-desc">${s.desc}</p>
+          <button class="link-details" onclick="openDetail('${s.id}')">View Details</button>
+          <select class="variant-select" id="var_${s.id}" onchange="updateCardPrice('${s.id}')">${s.variants.map(v=>`<option value="${v}">${v}</option>`).join("")}</select>
+        </div><div class="srv-foot">
+          <div><span class="price-now" id="p_${s.id}">₹${price}</span><span class="price-mrp">₹${s.parlourPrice}</span><span class="price-save">Save ₹${save} vs parlour</span></div>
+          ${inCart ? `<div class="stepper"><button onclick="changeQty('${s.id}',-1)">−</button><span>${inCart.qty}</span><button onclick="changeQty('${s.id}',1)">+</button></div>`
+                   : `<button class="btn-add" onclick="addToCart('${s.id}')">ADD +</button>`}
+        </div></article>`;
+      }).join("") : `<p style="color:var(--muted);">No matching services found.</p>`;
+    }
+
+    function updateCardPrice(id) {
+      const s = services.find(x => x.id === id);
+      document.getElementById(`p_${id}`).textContent = "₹" + getUnitPrice(s, document.getElementById(`var_${id}`).value);
+    }
+
+    function openDetail(id) {
+      const s = services.find(x => x.id === id); if (!s) return;
+      document.getElementById("detailTitle").textContent = s.name;
+      document.getElementById("detailBody").innerHTML = `
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">${s.desc}</p>
+        <div class="summary-card">
+          <div class="sum-row"><span>Brand</span><strong>${s.brand}</strong></div>
+          <div class="sum-row"><span>Duration</span><strong>${s.duration}</strong></div>
+          <div class="sum-row"><span>With Sealed Kit</span><strong>₹${s.kitPrice}</strong></div>
+          <div class="sum-row"><span>Use Own Products</span><strong>₹${s.ownPrice}</strong></div>
+        </div>
+        <ul class="trust-list" style="margin-bottom:14px;">${s.highlights.map(h=>`<li>✓ ${h}</li>`).join("")}</ul>
+        <button class="btn-full" onclick="addToCart('${s.id}');closeModal('detailOverlay');">Add to Cart</button>`;
+      openModal("detailOverlay");
+    }
+
+    function addToCart(id) {
+      const s = services.find(x => x.id === id); if (!s) return;
+      const selEl = document.getElementById(`var_${id}`);
+      const variant = selEl ? selEl.value : s.variants[0];
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id:s.id, name:s.name, variant, qty:1, kitPrice:s.kitPrice, ownPrice:s.ownPrice, parlourPrice:s.parlourPrice, isCustom:false });
+      saveCart(); renderServices();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(i => i.id === id); if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart(); renderServices();
+      if (document.getElementById("cartOverlay").classList.contains("open")) renderCartBody();
+    }
+
+    function saveCart() { localStorage.setItem("gsm_cart", JSON.stringify(cart)); updateCartCounters(); }
+    function updateCartCounters() {
+      const c = cart.reduce((a, b) => a + b.qty, 0);
+      document.getElementById("headerCartCount").textContent = c;
+      document.getElementById("navCartCount").textContent = c;
+    }
+
+    function renderBuilder() {
+      document.getElementById("brandChips").innerHTML = BUILDER_BRANDS.map(b =>
+        `<button class="brand-chip ${builderBrand===b?'active':''}" onclick="builderBrand='${b}';renderBuilder();">${b}</button>`
+      ).join("");
+      document.getElementById("builderGrid").innerHTML = BUILDER_ITEMS.map(item => {
+        const ck = builderSelected.has(item.id);
+        return `<label class="builder-item ${ck?'checked':''}"><input type="checkbox" ${ck?'checked':''} onchange="toggleBuilder('${item.id}')" /><span style="flex:1;">${item.name}</span><strong>₹${item.price}</strong></label>`;
+      }).join("");
+      const chosen = BUILDER_ITEMS.filter(i => builderSelected.has(i.id));
+      const base = chosen.reduce((a, b) => a + b.price, 0) + (chosen.length && builderBrand.includes("+₹150") ? 150 : 0);
+      const disc = chosen.length >= 4 ? Math.round(base * 0.15) : 0;
+      document.getElementById("builderCount").textContent = chosen.length;
+      document.getElementById("builderTotal").textContent = `Total: ₹${base - disc}`;
+      document.getElementById("builderHint").textContent = chosen.length >= 4
+        ? `🎉 15% Bundle Unlocked — You are saving ₹${disc}!`
+        : `Add ${Math.max(0, 4 - chosen.length)} more service(s) for 15% extra savings`;
+    }
+
+    function toggleBuilder(id) { builderSelected.has(id) ? builderSelected.delete(id) : builderSelected.add(id); renderBuilder(); }
+    function addBuilderToCart() {
+      const chosen = BUILDER_ITEMS.filter(i => builderSelected.has(i.id));
+      if (!chosen.length) return alert("Please select at least 1 service.");
+      const base = chosen.reduce((a, b) => a + b.price, 0) + (builderBrand.includes("+₹150") ? 150 : 0);
+      const finalAmt = base - (chosen.length >= 4 ? Math.round(base * 0.15) : 0);
+      cart.push({ id:"custom_"+Date.now(), name:`Custom Package (${chosen.length} services)`, variant:`${builderBrand}: ${chosen.map(c=>c.name).join(", ")}`, qty:1, kitPrice:finalAmt, ownPrice:Math.round(finalAmt*0.65), parlourPrice:Math.round(base*1.55), isCustom:true });
+      builderSelected.clear(); saveCart(); renderBuilder(); openCartModal();
+    }
+
+    function computeTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.isCustom ? (productMode==="sealed_kit"?item.kitPrice:item.ownPrice) : getUnitPrice(item, item.variant)) * item.qty, 0);
+      const parlourTotal = cart.reduce((sum, item) => sum + item.parlourPrice * item.qty, 0);
+      let slabPct = 0, nextSlabMsg = "";
+      if (subtotal >= 2999) { slabPct = 15; nextSlabMsg = "🎉 Max 15% Slab Discount Unlocked!"; }
+      else if (subtotal >= 1999) { slabPct = 10; nextSlabMsg = `Add ₹${2999-subtotal} more for 15% OFF!`; }
+      else if (subtotal >= 999) { slabPct = 5; nextSlabMsg = `Add ₹${1999-subtotal} more for 10% OFF!`; }
+      else if (subtotal > 0) { nextSlabMsg = `Add ₹${999-subtotal} more for 5% OFF!`; }
+      const slabDiscount = Math.round(subtotal * slabPct / 100);
+      const slotObj = TIME_SLOTS.find(t => t.time === selectedSlot);
+      const afternoonDiscount = (slotObj && slotObj.afternoon && subtotal >= CONFIG.MIN_ORDER) ? CONFIG.AFTERNOON_DISCOUNT : 0;
+      let couponDiscount = 0;
+      if (appliedCoupon && COUPONS[appliedCoupon] && subtotal >= COUPONS[appliedCoupon].min) {
+        const c = COUPONS[appliedCoupon];
+        couponDiscount = c.type === "flat" ? c.value : Math.min(c.max, Math.round(subtotal * c.value / 100));
+      }
+      const finalTotal = Math.max(0, subtotal - slabDiscount - afternoonDiscount - couponDiscount);
+      return { subtotal, slabPct, slabDiscount, afternoonDiscount, couponDiscount, finalTotal, totalSaved: Math.max(0, parlourTotal - finalTotal), nextSlabMsg };
+    }
+
+    function openCartModal() { renderCartBody(); openModal("cartOverlay"); }
+    function renderCartBody() {
+      const body = document.getElementById("cartBody");
+      if (!cart.length) { body.innerHTML = `<p style="text-align:center;padding:24px 0;color:var(--muted);">Your salon cart is empty. Add services to book!</p>`; return; }
+      const t = computeTotals(), minGap = Math.max(0, CONFIG.MIN_ORDER - t.subtotal);
+      const dates = Array.from({length:10}, (_,i) => {
+        const d = new Date(); d.setDate(d.getDate() + i);
+        return { iso:d.toISOString().split("T")[0], day:i===0?"Today":i===1?"Tmrw":d.toLocaleDateString("en-IN",{weekday:"short"}), num:d.getDate(), mon:d.toLocaleDateString("en-IN",{month:"short"}) };
+      });
+      body.innerHTML = `
+        <div class="progress-wrap">${minGap>0?`<strong>Add ₹${minGap} more</strong> for ₹${CONFIG.MIN_ORDER} min visit`:`<strong>✓ Min ₹${CONFIG.MIN_ORDER} met!</strong> ${t.nextSlabMsg}`}
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,Math.round(t.subtotal/CONFIG.MIN_ORDER*100))}%"></div></div>
+        </div>
+        <div style="display:grid;gap:8px;margin-bottom:12px;">${cart.map(item=>{
+          const unit = item.isCustom ? (productMode==="sealed_kit"?item.kitPrice:item.ownPrice) : getUnitPrice(item, item.variant);
+          return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;"><div><strong style="font-size:13.5px;">${item.name}</strong><div style="font-size:11.5px;color:var(--muted);">${item.variant}</div><div style="font-size:13px;font-weight:700;">₹${unit*item.qty}</div></div><div class="stepper"><button onclick="changeQty('${item.id}',-1)">−</button><span>${item.qty}</span><button onclick="changeQty('${item.id}',1)">+</button></div></div>`;
+        }).join("")}</div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="couponInput" value="${appliedCoupon}" placeholder="Coupon: FIRST100 or FESTIVAL15" style="flex:1;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;" /><button class="pill-btn primary" onclick="applyCoupon()">Apply</button></div>
+        <div class="field"><label>1. Select Date</label><div class="date-strip">${dates.map(dt=>`<div class="date-pill ${selectedDate===dt.iso?'active':''}" onclick="selectedDate='${dt.iso}';renderCartBody();"><span>${dt.day}</span><strong>${dt.num}</strong><span>${dt.mon}</span></div>`).join("")}</div></div>
+        <div class="field"><label>2. Select Time Slot (60-min Travel Buffer)</label><div class="slot-grid">${TIME_SLOTS.map(s=>`<button type="button" class="slot-btn ${selectedSlot===s.time?'active':''}" onclick="selectedSlot='${s.time}';renderCartBody();">${s.time}${s.afternoon?'<small>₹50 OFF</small>':''}</button>`).join("")}</div></div>
+        <div class="field"><label>3. Full Name *</label><input id="custName" placeholder="e.g. Priya Joshi" /></div>
+        <div class="field"><label>4. WhatsApp Number (10 digits) *</label><input id="custPhone" type="tel" maxlength="10" placeholder="9876543210" /></div>
+        <div class="field"><label>5. Preferred Language</label><select id="custLang"><option value="Hinglish">Hinglish</option><option value="Hindi">हिन्दी (Hindi)</option><option value="English">English</option></select></div>
+        <div class="field"><label>6. Haldwani Locality *</label><select id="custLocality">${LOCALITIES.map(l=>`<option value="${l}">${l}</option>`).join("")}</select></div>
+        <div class="field"><label>7. House No. / Landmark *</label><textarea id="custAddress" rows="2" placeholder="House no., street & landmark"></textarea></div>
+        <div class="field"><label>8. Payment Option</label><select id="payMethod"><option value="Pay After Service">Pay After Service (Cash / UPI at Home)</option><option value="₹100 UPI Booking Token">Lock Priority Slot with ₹100 UPI Token</option></select></div>
+        <div class="safety-box">
+          <strong>🛡️ Strictly Female-Only Safety Verification</strong>
+          <div class="field" style="margin-top:8px;"><label>Verification Method</label><select id="verifyMethod"><option value="10-Sec WhatsApp Voice Note">10-Sec WhatsApp Voice Note</option><option value="10-Sec WhatsApp Video Call">10-Sec WhatsApp Video Call</option></select></div>
+          <label class="check-row"><input type="checkbox" id="femaleCheck" /><span>I confirm this booking is strictly for a <strong>female client at a family/ladies residence</strong> in Haldwani. *</span></label>
+          <label class="check-row"><input type="checkbox" id="reminderCheck" checked /><span>Save my details safely for a <strong>28-day grooming reminder</strong> on WhatsApp.</span></label>
+        </div>
+        <div class="summary-card">
+          <div class="sum-row"><span>Subtotal</span><span>₹${t.subtotal}</span></div>
+          ${t.slabDiscount?`<div class="sum-row" style="color:var(--success);"><span>Slab Discount (${t.slabPct}%)</span><span>−₹${t.slabDiscount}</span></div>`:""}
+          ${t.afternoonDiscount?`<div class="sum-row" style="color:var(--success);"><span>Afternoon Slot Offer</span><span>−₹${t.afternoonDiscount}</span></div>`:""}
+          ${t.couponDiscount?`<div class="sum-row" style="color:var(--success);"><span>Coupon (${appliedCoupon})</span><span>−₹${t.couponDiscount}</span></div>`:""}
+          <div class="sum-row"><span>Travel Fee</span><strong style="color:var(--success);">FREE</strong></div>
+          <div class="sum-row total"><span>Final Payable</span><span>₹${t.finalTotal}</span></div>
+          <div style="font-size:12px;color:var(--success);font-weight:600;">✨ You save ₹${t.totalSaved} vs parlours!</div>
+        </div>
+        <button class="btn-full" id="confirmBtn" ${minGap>0?"disabled":""} onclick="submitBooking()">${minGap>0?`Add ₹${minGap} More`:`Confirm Booking • ₹${t.finalTotal}`}</button>`;
+    }
+
+    function applyCoupon() {
+      const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
+      if (!code) { appliedCoupon = ""; renderCartBody(); return; }
+      if (!COUPONS[code]) return alert("Invalid coupon. Try FIRST100 or FESTIVAL15.");
+      appliedCoupon = code; renderCartBody();
+    }
+
+    async function submitBooking() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.replace(/\D/g, "");
+      const lang = document.getElementById("custLang").value;
+      const locality = document.getElementById("custLocality").value;
+      const address = document.getElementById("custAddress").value.trim();
+      const payMethod = document.getElementById("payMethod").value;
+      const verifyMethod = document.getElementById("verifyMethod").value;
+      if (!name || phone.length !== 10 || !address) return alert("Please fill Name, 10-digit WhatsApp number & Address.");
+      if (!document.getElementById("femaleCheck").checked) return alert("Please confirm Strictly Female Client safety declaration.");
+
+      const t = computeTotals(), bookingId = "GSM-" + Math.floor(1000 + Math.random() * 9000);
+      const reminderOk = document.getElementById("reminderCheck").checked;
+      const payload = {
+        booking_id:bookingId, created_at:new Date().toISOString(), customer_name:name, phone, preferred_language:lang,
+        locality, address, date:selectedDate, time_slot:selectedSlot, product_mode:productMode,
+        items:cart.map(i=>({ id:i.id, name:i.name, variant:i.variant, qty:i.qty, price:i.isCustom?(productMode==="sealed_kit"?i.kitPrice:i.ownPrice):getUnitPrice(i,i.variant) })),
+        subtotal:t.subtotal, slab_discount:t.slabDiscount, afternoon_discount:t.afternoonDiscount, coupon_code:appliedCoupon||null,
+        coupon_discount:t.couponDiscount, final_total:t.finalTotal, payment_method:payMethod, token_amount:payMethod.includes("₹100")?100:0,
+        verification_method:verifyMethod, female_only_confirmed:true, reminder_28_day_opt_in:reminderOk
+      };
+
+      let webhookSent = false;
+      if (CONFIG.N8N_BOOKING_WEBHOOK_URL) {
+        try { await fetch(CONFIG.N8N_BOOKING_WEBHOOK_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) }); webhookSent = true; } catch(e) {}
+      }
+      bookings.unshift(payload); localStorage.setItem("gsm_bookings", JSON.stringify(bookings));
+      cart = []; appliedCoupon = ""; saveCart(); renderServices();
+
+      const waMsg = `✨ *New Booking — Glam Studio by Mansi*\nBooking ID: *${bookingId}*\nName: ${name} (${phone})\nArea: ${locality}, ${address}\nDate & Slot: ${selectedDate} at ${selectedSlot}\nMode: ${productMode==="sealed_kit"?"With Sealed Kit":"Own Products"}\nServices: ${payload.items.map(i=>`${i.name} x${i.qty}`).join(", ")}\nTotal: *₹${payload.finalTotal}* (${payMethod})\nVerification: ${verifyMethod} | Lang: ${lang}\n28-Day Reminder: ${reminderOk?"Yes":"No"}`;
+      const waUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+      const upiUrl = CONFIG.UPI_ID ? `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=Glam%20Studio%20by%20Mansi&am=100&cu=INR&tn=${bookingId}` : "";
+
+      document.getElementById("cartBody").innerHTML = `
+        <div style="text-align:center;padding:10px 4px;">
+          <div style="font-size:44px;">🎉</div>
+          <h3 class="serif" style="font-size:28px;">Booking Received!</h3>
+          <p style="font-size:13.5px;color:var(--muted);">ID: <strong>${bookingId}</strong> • ${selectedDate} at ${selectedSlot}</p>
+          <div class="summary-card" style="text-align:left;margin-top:12px;">
+            <div class="sum-row"><span>Payable</span><strong>₹${payload.finalTotal}</strong></div>
+            <div class="sum-row"><span>Payment</span><span>${payMethod}</span></div>
+            <div class="sum-row"><span>Safety Step</span><span>${verifyMethod}</span></div>
+            <div class="sum-row"><span>Auto-Sync</span><span>${webhookSent?"✓ Sent to n8n":"Tap WhatsApp below"}</span></div>
+          </div>
+          ${upiUrl && payload.token_amount===100 ? `<a class="btn-full" style="display:block;text-decoration:none;margin-top:8px;background:var(--gold);" href="${upiUrl}">Pay ₹100 UPI Token</a>` : ""}
+          <a class="btn-wa" href="${waUrl}" target="_blank" rel="noopener">💬 Send Verification on WhatsApp</a>
+          <button class="pill-btn" style="margin-top:12px;" onclick="closeModal('cartOverlay')">Back to App</button>
+        </div>`;
+    }
+
+    function openBookingsModal() {
+      const body = document.getElementById("bookingsBody");
+      body.innerHTML = bookings.length ? bookings.map(b => `
+        <div class="summary-card">
+          <div class="sum-row"><strong>${b.booking_id}</strong><span class="srv-tag">Booked</span></div>
+          <div style="font-size:12.5px;color:var(--muted);">${b.date} • ${b.time_slot} • ${b.locality}</div>
+          <div style="font-size:12.5px;">${b.items.map(i=>i.name).join(", ")}</div>
+          <div class="sum-row"><span>Total: <strong>₹${b.final_total}</strong></span>
+            <a style="color:var(--gold);font-weight:600;font-size:12.5px;" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Mansi, regarding Booking ${b.booking_id} (${b.date} ${b.time_slot})`)}">Reschedule on WhatsApp</a>
+          </div>
+        </div>`).join("") : `<p style="text-align:center;padding:24px 0;color:var(--muted);">No bookings yet on this device.</p>`;
+      openModal("bookingsOverlay");
+    }
+
+    function initChatWelcome() {
+      document.getElementById("chatMsgs").innerHTML = "";
+      addBotMsg("Namaste! 🙏 Main Glam Studio by Mansi ki AI Assistant hoon.\nAap Hindi, Hinglish ya English me rates, Haldwani areas, sealed kits, ya booking ke baare me poochh sakti hain!");
+    }
+    function setChatLang(lang, el) {
+      chatLang = lang; document.querySelectorAll(".lang-pill").forEach(p=>p.classList.remove("active")); el.classList.add("active");
+      addBotMsg({ Hinglish:"Great! Ab hum Hinglish me baat karenge.", Hindi:"जी बिल्कुल! अब हम हिन्दी में बात करेंगे।", English:"Sure! Let's chat in English. How can I help?" }[lang]);
+    }
+    function toggleChat() { document.getElementById("chatBox").classList.toggle("open"); }
+    function addBotMsg(txt) { const b=document.getElementById("chatMsgs"), d=document.createElement("div"); d.className="msg bot"; d.textContent=txt; b.appendChild(d); b.scrollTop=b.scrollHeight; }
+    async function sendChat() {
+      const inp = document.getElementById("chatInput"), text = inp.value.trim(); if (!text) return; inp.value = "";
+      const b = document.getElementById("chatMsgs"), u = document.createElement("div"); u.className = "msg user"; u.textContent = text; b.appendChild(u); b.scrollTop = b.scrollHeight;
+      const lang = /[\u0900-\u097F]/.test(text) ? "Hindi" : chatLang;
+      if (CONFIG.N8N_CHAT_WEBHOOK_URL) {
+        try {
+          const r = await fetch(CONFIG.N8N_CHAT_WEBHOOK_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({message:text,language:lang,session_id:chatSessionId}) });
+          const d = await r.json(); if (d && d.reply) return addBotMsg(d.reply);
+        } catch(e) {}
+      }
+      const s = text.toLowerCase();
+      if (s.includes("price")||s.includes("rate")||s.includes("kitna")||text.includes("रेट")||text.includes("कितना")) {
+        return addBotMsg(lang==="Hindi"?"हमारे रेट ₹399 से शुरू होते हैं — फेशियल ₹499–₹1,199, रिका वैक्स ₹699, कॉम्बो ₹799 से।":lang==="English"?"Services start at ₹399 — Facials ₹499–₹1,199, Rica Wax ₹699, Combos from ₹799. Toggle 'Use Own Products' for service-only rates!":"Hamare rates ₹399 se start hote hain — Facials ₹499–₹1,199, Rica Wax ₹699, Combos ₹799 se. Upar 'Use Own Products' toggle bhi hai!");
+      }
+      if (s.includes("area")||s.includes("haldwani")||text.includes("कहाँ")) {
+        return addBotMsg(lang==="Hindi"?"हम पूरे हल्द्वानी में होम सर्विस देते हैं — ₹499+ बुकिंग पर ट्रैवल चार्ज ₹0 है!":lang==="English"?"We serve all of Haldwani (Rampur Rd, Mukhani, Kusumkhera, Kathgodam, etc.) with ZERO travel fee on ₹499+.":"Hum poore Haldwani me doorstep service dete hain — ₹499+ par travel charge ₹0 hai!");
+      }
+      addBotMsg(lang==="Hindi"?"आप ऊपर से अपनी पसंद की सेवाएं कार्ट में जोड़कर तारीख व समय चुन सकती हैं। ₹999+ पर 5%–15% ऑटो डिस्काउंट मिलेगा!":lang==="English"?"Tap 'ADD +' on any service, choose your date & time slot in Cart, and confirm. Orders ₹999+ get 5%–15% extra off!":"Upar se apni pasand ki services 'ADD +' karein, Cart me date aur slot chunein, aur FIRST100 code par ₹100 extra off payein!");
+    }
+
+    function openOwnerModal() { renderOwnerBody(); openModal("ownerOverlay"); }
+    function renderOwnerBody() {
+      const body = document.getElementById("ownerBody");
+      if (!ownerUnlocked) {
+        body.innerHTML = `<div class="field"><label>Owner PIN (Default: 2026)</label><input id="pinInput" type="password" placeholder="Enter PIN" /></div><button class="btn-full" onclick="if(document.getElementById('pinInput').value===CONFIG.OWNER_PIN){ownerUnlocked=true;renderOwnerBody();}else alert('Wrong PIN');">Unlock Owner Mode</button>`;
+        return;
+      }
+      body.innerHTML = `
+        <div class="field"><label>Festival Theme</label><div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn" onclick="setTheme('')">Luxury Ivory</button>
+          <button class="pill-btn" onclick="setTheme('theme-diwali')">Diwali Gold</button>
+          <button class="pill-btn" onclick="setTheme('theme-karwa')">Karwa Chauth</button>
+          <button class="pill-btn" onclick="setTheme('theme-bridal')">Bridal Rose</button>
+        </div></div>
+        <div class="field"><label>Top Banner</label><input id="bannerEdit" value="${document.getElementById("topRibbon").innerText.replace(/"/g,"&quot;")}" /><button class="pill-btn primary" style="margin-top:6px;" onclick="saveBanner()">Update Banner</button></div>
+        <div class="field"><label>Quick Price Editor (Sealed Kit ₹)</label><div style="max-height:170px;overflow-y:auto;display:grid;gap:6px;">${services.map(s=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="flex:1;">${s.name}</span><input type="number" value="${s.kitPrice}" style="width:82px;padding:5px;" onchange="updateSrvPrice('${s.id}',this.value)" /></div>`).join("")}</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="pill-btn primary" onclick="exportBookingsCSV()">⬇ Export Clients CSV (${bookings.length})</button>
+          <button class="pill-btn" onclick="localStorage.removeItem('gsm_services');services=DEFAULT_SERVICES;renderServices();renderOwnerBody();">Reset Prices</button>
+        </div>`;
+    }
+    function setTheme(c){ document.body.className=c; localStorage.setItem("gsm_theme",c); }
+    function saveBanner(){ const t=document.getElementById("bannerEdit").value.trim(); if(!t)return; document.getElementById("topRibbon").innerHTML=`<span>${t}</span>`; localStorage.setItem("gsm_banner",t); alert("Updated!"); }
+    function updateSrvPrice(id,v){ const s=services.find(x=>x.id===id); if(s&&Number(v)>0){ s.kitPrice=Number(v); localStorage.setItem("gsm_services",JSON.stringify(services)); renderServices(); } }
+    function exportBookingsCSV(){
+      if(!bookings.length) return alert("No bookings yet.");
+      const csv = "BookingID,Date,Slot,Name,Phone,Language,Locality,Address,Total,Payment,Verification,Reminder28Day\n" +
+        bookings.map(b=>[b.booking_id,b.date,b.time_slot,`"${b.customer_name}"`,b.phone,b.preferred_language,`"${b.locality}"`,`"${(b.address||"").replace(/"/g,"'")}"`,b.final_total,`"${b.payment_method}"`,`"${b.verification_method}"`,b.reminder_28_day_opt_in].join(",")).join("\n");
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="glam_studio_clients.csv"; a.click();
+    }
+    function openModal(id){ document.getElementById(id).classList.add("open"); }
+    function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+    function scrollToSec(id,btn){ document.querySelectorAll(".nav-tab").forEach(t=>t.classList.remove("active")); if(btn)btn.classList.add("active"); document.getElementById(id).scrollIntoView({behavior:"smooth"}); }
+    init();
+  </script>
+</body>
+</html>
